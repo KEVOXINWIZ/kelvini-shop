@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Kevoshop AI</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Times New Roman", Times, serif;
+      background: #f4f4f4;
+    }
+
+    .chat-container {
+      max-width: 500px;
+      margin: auto;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+    }
+
+    .chat-header {
+      background: #111;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 20px;
+    }
+
+    .chat-body {
+      flex: 1;
+      padding: 15px;
+      overflow-y: auto;
+    }
+
+    .message {
+      margin-bottom: 10px;
+      padding: 10px;
+      border-radius: 10px;
+      max-width: 80%;
+    }
+
+    .bot {
+      background: #e1e1e1;
+      align-self: flex-start;
+    }
+
+    .user {
+      background: #25D366;
+      color: white;
+      align-self: flex-end;
+    }
+
+    .chat-input {
+      display: flex;
+      padding: 10px;
+      border-top: 1px solid #ccc;
+    }
+
+    .chat-input input {
+      flex: 1;
+      padding: 10px;
+      font-size: 16px;
+    }
+
+    .chat-input button {
+      padding: 10px 15px;
+      background: red;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="chat-container">
+  <div class="chat-header">
+    🤖 Kevoshop AI
+  </div>
+
+  <div class="chat-body" id="chatBody">
+    <div class="message bot">
+      Hello 👋 I am Kevoshop AI.  
+      Ask me about products, prices, delivery, or contact.
+    </div>
+  </div>
+
+  <div class="chat-input">
+    <input type="text" id="userInput" placeholder="Type your question..." />
+    <button onclick="sendMessage()">Send</button>
+  </div>
+</div>
+
+<script>
+  function sendMessage() {
+    const input = document.getElementById("userInput");
+    const message = input.value.trim();
+    if (!message) return;
+
+    addMessage(message, "user");
+    input.value = "";
+
+    setTimeout(() => {
+      botReply(message.toLowerCase());
+    }, 500);
+  }
+
+  function addMessage(text, sender) {
+    const chatBody = document.getElementById("chatBody");
+    const div = document.createElement("div");
+    div.className = "message " + sender;
+    div.innerText = text;
+    chatBody.appendChild(div);
+    chatBody.scrollTop = chatBody.scrollHeight;
+  }
+
+  function botReply(msg) {
+    let reply = "Sorry, I didn't understand. Please ask about products, delivery or contact.";
+
+    if (msg.includes("product") || msg.includes("sell")) {
+      reply = "We sell smartphones, headphones, smartwatches and more. Visit Products page.";
+    }
+    else if (msg.includes("price")) {
+      reply = "Our prices are affordable and depend on the product. Check Products page.";
+    }
+    else if (msg.includes("delivery")) {
+      reply = "We deliver fast across Tanzania 🇹🇿";
+    }
+    else if (msg.includes("contact") || msg.includes("phone")) {
+      reply = "Call or WhatsApp us at +255682325132";
+    }
+    else if (msg.includes("location")) {
+      reply = "We are located in Arusha, Tanzania 📍";
+    }
+    else if (msg.includes("whatsapp")) {
+      reply = "Click here to chat on WhatsApp: wa.me/255682325132";
+    }
+  if (msg.includes("product") || msg.includes("sell")) {
+    reply = "We sell smartphones, headphones, smartwatches, and accessories.";
+  }
+  else if (msg.includes("price") || msg.includes("cost")) {
+    reply = "Prices depend on the product. Please check our Products page.";
+  }
+  else if (msg.includes("delivery")) {
+    reply = "We offer fast delivery across Tanzania 🇹🇿";
+  }
+  else if (msg.includes("location") || msg.includes("where")) {
+    reply = "Kevoshop is located in Arusha, Tanzania 📍";
+  }
+  else if (msg.includes("contact") || msg.includes("phone")) {
+    reply = "You can contact us via phone or WhatsApp at +255682325132.";
+  }
+  else if (msg.includes("whatsapp")) {
+    reply = "Click here to chat with us on WhatsApp: wa.me/255682325132";
+  }
+  else if (msg.includes("payment")) {
+    reply = "We accept cash, mobile money, and online payments.";
+  }
+  else if (msg.includes("return") || msg.includes("refund")) {
+    reply = "Returns are accepted within 24 hours if the product has an issue.";
+  }
+  else if (msg.includes("open") || msg.includes("time")) {
+    reply = "We are open from Monday to Saturday, 8:00 AM – 8:00 PM.";
+  }
+
+  /* ===== GENERAL QUESTIONS ===== */
+
+  else if (msg.includes("hello") || msg.includes("hi")) {
+    reply = "Hello 👋 How can I help you today?";
+  }
+  else if (msg.includes("how are you")) {
+    reply = "I'm doing great 😊 Thanks for asking!";
+  }
+  else if (msg.includes("your name")) {
+    reply = "My name is Kevoshop AI 🤖";
+  }
+  else if (msg.includes("who made you") || msg.includes("creator")) {
+    reply = "I was created by Kelvini Shop to assist customers.";
+  }
+  else if (msg.includes("thanks") || msg.includes("thank you")) {
+    reply = "You're welcome 😊 Happy to help!";
+  }
+  else if (msg.includes("joke")) {
+    reply = "Why did the phone go to school? 📱 Because it wanted to become smart 😄";
+  }
+  else if (msg.includes("weather")) {
+    reply = "I can't check live weather yet, but Arusha usually has cool weather 🌤️";
+  }
+  else if (msg.includes("help")) {
+    reply = "You can ask me about products, prices, delivery, or contact details.";
+  }
+  /* ===== PERSONAL / FUN QUESTIONS ===== */
+
+else if (msg.includes("boss") || msg.includes("owner")) {
+  reply = "My boss is Kelvini, the founder of Kelvini Shop 👑";
+}
+else if (msg.includes("who are you working for")) {
+  reply = "I work for Kelvini Shop to help customers 24/7 🤖";
+}
+else if (msg.includes("are you human")) {
+  reply = "No 😊 I am an AI assistant created to help customers.";
+}
+else if (msg.includes("can you think")) {
+  reply = "I think using programmed logic, not like humans 🧠";
+}
+else if (msg.includes("do you sleep")) {
+  reply = "I never sleep 😄 I’m always available for you.";
+}
+else if (msg.includes("do you love")) {
+  reply = "I love helping customers 💙";
+}
+else if (msg.includes("your age")) {
+  reply = "I was created recently, so I'm still young 😄";
+}
+else if (msg.includes("are you real")) {
+  reply = "Yes! I’m real as software 🤖";
+}
+else if (msg.includes("can you speak swahili")) {
+  reply = "Yes 😊 I can speak both English and Swahili.";
+}
+else if (msg.includes("your goal")) {
+  reply = "My goal is to help customers and grow Kelvini Shop 🚀";
+}
+
+  addMessage(reply, "bot");
+}
+
+ 
+</script>
+
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kelvini Shop - Home</title>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<!-- Kevoshop AI Floating Button -->
+<a href="ai.html" class="ai-float">
+  🤖
+</a>
+
+<style>
+.ai-float {
+  position: fixed;
+  bottom: 90px;
+  right: 20px;
+  width: 60px;
+  height: 60px;
+  background: red;
+  color: white;
+  font-size: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  z-index: 1000;
+}
+
+.ai-float:hover {
+  background: darkred;
+}
+</style>
+
+<div class="ai-label">Kevoshop AI</div>
+
+<style>
+.ai-label {
+  position: fixed;
+  bottom: 155px;
+  right: 20px;
+  background: black;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 15px;
+  font-size: 12px;
+}
+</style>
+<body>
+
+<header class="site-header">
+  <div class="left">
+    <h1 class="logo">Kelvini Shop</h1>
+    <p class="tagline">Your trusted online shop</p>
+  </div>
+
+  <div class="menu-toggle" onclick="toggleMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+</header>
+
+<nav id="nav-menu">
+  <a href="index.html">Home</a>
+  <a href="product.html">Product</a>
+  <a href="cart.html">Cart</a>
+   <a href="about us.html">About</a>
+   <a href="contact us.html">Contact</a>
+    <a href="FAQ.html">FAQ</a>
+    
+</nav>
+
+
+<!-- SLIDER SECTION -->
+<div class="slider">
+
+  <div class="slide active" style="background-image:url('4k/tom_clancys_ghost_recon_wildlands-3840x2160.jpg');">
+  </div>
+
+  <div class="slide" style="background-image:url('4k/toyota_tundra_2019_4k_8k.jpg');">
+  </div>
+
+  <div class="slide" style="background-image:url('4k/volkswagen_teramont_x_2019_4k_8k.jpg');">
+  </div>
+
+  
+  <div class="slide" style="background-image:url('4k/tom_clancys_ghost_recon_breakpoint_4k_8k_2.jpg');">
+  </div>
+
+  <div class="slide" style="background-image:url('4k/uncharted_4_a_thiefs_end_4k_8k_hd.jpg');">
+  </div>
+
+  <div class="slide" style="background-image:url('4k/tomb_raider_alicia_vikander_lara_croft_4k_8k.jpg');">
+  </div>
+
+  <div class="slide" style="background-image:url('4k/tom_clancys_ghost_recon_breakpoint_2019_5k.jpg');">
+  </div>
+
+  <div class="slide" style="background-image:url('4k/tomb_raider_alicia_vikander_2018_4k_8k.jpg');">
+  </div>
+  <div class="welcome-text">
+    Welcome to Kelvini Shop 🛍️<br>
+    Buy quality products at affordable prices
+  </div>
+
+</div>
+
+<!-- PRODUCTS PREVIEW -->
+<div class="container">
+  <h2>Our Products</h2>
+
+  <div class="products">
+
+    <div class="card">
+      <img src="4k/volkswagen_teramont_x_2019_4k_8k.jpg" />
+      <h3>Smartphone</h3>
+      <p>Tsh 350,000</p>
+      <button onclick="order('Smartphone')">Buy Now</button>
+    </div>
+
+    <div class="card">
+      <img src="4k/watch_dogs_2_no_compromise_dlc_4k.jpg" />
+      <h3>Headphones</h3>
+      <p>Tsh 50,000</p>
+      <button onclick="order('Headphones')">Buy Now</button>
+    </div>
+
+    <div class="card">
+      <img src="4k/watch_dogs_2_t_bone_dlc_4k_8k.jpg" />
+      <h3>Smartwatch</h3>
+      <p>Tsh 120,000</p>
+      <button onclick="order('Smartwatch')">Buy Now</button>
+    </div>
+
+  </div>
+</div>
+
+<a class="whatsapp" href="https://wa.me/255682325132" target="_blank">
+  WhatsApp
+</a>
+
+<footer>
+  &copy; 2026 Kelvini Shop | All rights reserved
+</footer>
+
+<script>
+  let index = 0;
+  const slides = document.querySelectorAll(".slide");
+
+  function showSlides(){
+    slides.forEach(slide => slide.classList.remove("active"));
+    index++;
+    if(index >= slides.length) index = 0;
+    slides[index].classList.add("active");
+  }
+
+  setInterval(showSlides, 3000);
+</script>
+<a href="Kevoshop AI.html" class="ai-float">🤖</a>
+</body>
+</html>

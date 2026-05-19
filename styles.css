@@ -1,0 +1,154 @@
+ <style>
+    body{
+      margin:0;
+      font-family: Arial;
+    }
+
+   /* Global font */
+body {
+  margin: 0;
+  font-family: "Times New Roman", Times, serif;
+}
+
+//* Header layout */
+.site-header {
+  display: flex;
+  justify-content: space-between; /* left + right */
+  align-items: center;
+  padding: 20px;
+  background: #111;
+  color: #fff;
+  font-family: "Times New Roman", Times, serif;
+}
+
+.left {
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* Logo */
+.logo {
+  font-size: 32px;
+  margin: 0;
+}
+
+.menu-toggle span {
+  display: block;
+  height: 5px;
+  background: #0408f8;
+  margin: 5px 0;
+}
+
+/* Tagline */
+.tagline {
+  margin-top: 5px;
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+
+    nav{
+      background:#030202;
+      text-align:center;
+      padding:10px;
+    }
+
+    nav a{
+      color:white;
+      margin:10px;
+      text-decoration:none;
+    }
+
+  
+
+    /* SLIDER */
+    .slider{
+      width:100%;
+      height:400px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .slide{
+      width:100%;
+      height:400px;
+      position:absolute;
+      top:0;
+      left:0;
+      background-size:cover;
+      background-position:center;
+      opacity:0;
+      transition: opacity 1s ease-in-out;
+    }
+
+    .slide.active{
+      opacity:1;
+    }
+
+    .welcome-text{
+      position:absolute;
+      top:50%;
+      left:50%;
+      transform:translate(-50%,-50%);
+      color:white;
+      font-size:30px;
+      font-weight:bold;
+      background:rgba(0,0,0,0.5);
+      padding:15px;
+      border-radius:10px;
+      text-align:center;
+    }
+
+    .container{
+      padding:20px;
+    }
+
+    .products{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+      gap:10px;
+    }
+
+    .card{
+      background:white;
+      padding:10px;
+      border-radius:10px;
+      text-align:center;
+    }
+
+    .card img{
+      width:100%;
+      height:150px;
+      object-fit:cover;
+    }
+
+    button{
+      padding:8px;
+      background:green;
+      color:white;
+      border:none;
+      cursor:pointer;
+    }
+
+    .whatsapp{
+      position:fixed;
+      bottom:20px;
+      right:65px;
+      background:#25D366;
+      color:white;
+      padding:12px;
+      border-radius:50px;
+      text-decoration:none;
+    }
+
+    footer{
+      text-align:center;
+      padding:15px;
+      background:#111;
+      color:white;
+      margin-top:20px;
+    }
+
+    
+  </style>
